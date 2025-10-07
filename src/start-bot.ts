@@ -3,7 +3,15 @@ import { Options, Partials } from 'discord.js';
 import { createRequire } from 'node:module';
 
 import { Button } from './buttons/index.js';
-import { DevCommand, HelpCommand, InfoCommand, TestCommand } from './commands/chat/index.js';
+import {
+    CreateGameCommand,
+    DevCommand,
+    HelpCommand,
+    InfoCommand,
+    QueueCommand,
+    SubmitResultCommand,
+    TestCommand,
+} from './commands/chat/index.js';
 import {
     ChatCommandMetadata,
     Command,
@@ -27,9 +35,12 @@ import { Bot } from './models/bot.js';
 import { Reaction } from './reactions/index.js';
 import {
     CommandRegistrationService,
+    DatabaseService,
+    ElasticsearchService,
     EventDataService,
     JobService,
     Logger,
+    RedisService,
 } from './services/index.js';
 import { Trigger } from './triggers/index.js';
 
@@ -40,6 +51,9 @@ let Logs = require('../lang/logs.json');
 async function start(): Promise<void> {
     // Services
     let eventDataService = new EventDataService();
+    let prisma = new DatabaseService();
+    let redis = new RedisService();
+    let elasticsearch = new ElasticsearchService();
 
     // Client
     let client = new CustomClient({
@@ -68,6 +82,9 @@ async function start(): Promise<void> {
         new ViewDateJoined(),
 
         // TODO: Add new commands here
+        new CreateGameCommand(prisma, elasticsearch),
+        new QueueCommand(prisma, redis, elasticsearch),
+        new SubmitResultCommand(prisma),
     ];
 
     // Buttons

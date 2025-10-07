@@ -69,6 +69,59 @@ export const ChatCommandMetadata: {
         dm_permission: true,
         default_member_permissions: undefined,
     },
+    CREATE_GAME: {
+        type: ApplicationCommandType.ChatInput,
+        name: Lang.getRef('chatCommands.createGame', Language.Default),
+        name_localizations: Lang.getRefLocalizationMap('chatCommands.createGame'),
+        description: Lang.getRef('commandDescs.createGame', Language.Default),
+        description_localizations: Lang.getRefLocalizationMap('commandDescs.createGame'),
+        dm_permission: true,
+        default_member_permissions: undefined,
+        options: [
+            {
+                ...Args.CREATE_GAME_NAME,
+                required: true,
+            },
+        ],
+    },
+    QUEUE: {
+        type: ApplicationCommandType.ChatInput,
+        name: Lang.getRef('chatCommands.queue', Language.Default),
+        name_localizations: Lang.getRefLocalizationMap('chatCommands.queue'),
+        description: Lang.getRef('commandDescs.queue', Language.Default),
+        description_localizations: Lang.getRefLocalizationMap('commandDescs.queue'),
+        dm_permission: true,
+        default_member_permissions: undefined,
+        options: [
+            {
+                ...Args.QUEUE_GAME,
+                required: true,
+            },
+        ],
+    },
+    SUBMIT_RESULT: {
+        type: ApplicationCommandType.ChatInput,
+        name: Lang.getRef('chatCommands.submitResult', Language.Default),
+        name_localizations: Lang.getRefLocalizationMap('chatCommands.submitResult'),
+        description: Lang.getRef('commandDescs.submitResult', Language.Default),
+        description_localizations: Lang.getRefLocalizationMap('commandDescs.submitResult'),
+        dm_permission: true,
+        default_member_permissions: undefined,
+        options: [
+            {
+                ...Args.SUBMIT_RESULT_MATCH_ID,
+                required: true,
+            },
+            {
+                ...Args.SUBMIT_RESULT_WINS,
+                required: true,
+            },
+            {
+                ...Args.SUBMIT_RESULT_LOSSES,
+                required: true,
+            },
+        ],
+    },
 };
 
 export const MessageCommandMetadata: {

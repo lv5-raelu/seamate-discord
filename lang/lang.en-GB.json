@@ -138,7 +138,15 @@
             },
             "missingClientPerms": {
                 "description": [
-                    "I don't have all permissions required to run that command here! Please check the server and channel permissions to make sure I have the following permissions.",
+                    "I don't have all the permissions required to run that command here! Please check the server and channel permissions to make sure I have the following permissions.",
+                    "",
+                    "Required permissions: {{PERMISSIONS}}"
+                ],
+                "color": "{{COM:colors.warning}}"
+            },
+            "missingUserPerms": {
+                "description": [
+                    "You don't have all the permissions required to run that command here! Please check the server and channel permissions to make sure you have the following permissions.",
                     "",
                     "Required permissions: {{PERMISSIONS}}"
                 ],
@@ -192,7 +200,10 @@
             "dev": "dev",
             "help": "help",
             "info": "info",
-            "test": "test"
+            "test": "test",
+            "createGame": "create_game",
+            "queue": "queue",
+            "submitResult": "submit_result"
         },
         "userCommands": {
             "viewDateJoined": "View Date Joined"
@@ -202,18 +213,31 @@
         },
         "arguments": {
             "command": "command",
-            "option": "option"
+            "option": "option",
+            "name": "name",
+            "game": "game",
+            "matchId": "match_id",
+            "wins": "wins",
+            "losses": "losses"
         },
         "commandDescs": {
             "dev": "Developer use only.",
             "help": "Find help or contact support.",
             "info": "View bot info.",
-            "test": "Run the test command."
+            "test": "Run the test command.",
+            "createGame": "Create a new game for users to matchmake in.",
+            "queue": "Enter the matchmaking queue for a specific game.",
+            "submitResult": "Submit the result of a set."
         },
         "argDescs": {
             "devCommand": "Command.",
             "helpOption": "Option.",
-            "infoOption": "Option."
+            "infoOption": "Option.",
+            "createGameName": "Choose the name of the game to create.",
+            "queueGame": "Choose the game to queue into.",
+            "submitResultMatchId": "The Match ID to submit results for.",
+            "submitResultWins": "Your total game wins for this set.",
+            "submitResultLosses": "Your total game losses for this set."
         },
         "fields": {
             "commands": "Commands",

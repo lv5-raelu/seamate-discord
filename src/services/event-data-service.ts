@@ -20,6 +20,12 @@ export class EventDataService {
     ): Promise<EventData> {
         // TODO: Retrieve any data you want to pass along in events
 
+        // Discord User
+        let discordUser = options.user;
+
+        // Guild
+        let guild = options.guild;
+
         // Event language
         let lang =
             options.guild?.preferredLocale &&
@@ -34,6 +40,6 @@ export class EventDataService {
                 ? options.guild.preferredLocale
                 : Language.Default;
 
-        return new EventData(lang, langGuild);
+        return new EventData(discordUser, guild, lang, langGuild);
     }
 }
